@@ -1,0 +1,19 @@
+@model WatchList.Models.WatchItem
+@{
+    ViewData["Title"] = "Удалить запись";
+}
+
+<h2 class="mb-3">Удалить запись?</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="h5">@Model.Title</h3>
+        <p class="text-muted">@(Model.Type == WatchList.Models.WatchType.Movie ? "Фильм" : "Сериал") · @Model.Genre</p>
+        <p>Запись будет удалена из списка. Это действие нельзя отменить.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            @Html.AntiForgeryToken()
+            <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+            <button class="btn btn-danger" type="submit">Удалить запись</button>
+        </form>
+    </div>
+</div>
