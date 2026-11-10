@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "setup": "dotnet restore ТЕМА_21/1/WatchList/WatchList.csproj",
+    "run": "cd ТЕМА_21/1/WatchList && ASPNETCORE_ENVIRONMENT=Development dotnet run --no-launch-profile --urls http://0.0.0.0:3000"
+  }
+}

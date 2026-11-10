@@ -4,3 +4,6 @@ obj/
 *.user
 *.suo
 *.tmp
+.hoplite/artifacts/
+.hoplite/runtime/
+ТЕМА_21/1/WatchList/watchlist.db*

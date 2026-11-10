@@ -89,7 +89,8 @@ namespace WatchList.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Route("Watchlist/MarkAsWatched/{id:int}")]
+        [HttpPost("Watchlist/MarkAsWatched/{id:int}")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> MarkAsWatched(int id)
         {
             if (!await service.MarkAsWatchedAsync(id)) return NotFound();
@@ -97,9 +98,17 @@ namespace WatchList.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
+        [HttpGet]
         public async Task<IActionResult> Delete(int id)
+        {
+            var item = await service.GetByIdAsync(id);
+            if (item == null) return NotFound();
+            return View(item);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
             if (await service.RemoveAsync(id))
                 TempData["Message"] = "Запись удалена из списка";

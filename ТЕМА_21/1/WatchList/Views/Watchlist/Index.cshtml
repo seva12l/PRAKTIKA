@@ -66,12 +66,12 @@
                             <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Изменить</a>
                             @if (item.Status != WatchStatus.Watched)
                             {
-                                <a class="btn btn-success btn-sm" asp-action="MarkAsWatched" asp-route-id="@item.Id">Просмотрено</a>
+                                <form asp-action="MarkAsWatched" asp-route-id="@item.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-success btn-sm" type="submit">Просмотрено</button>
+                                </form>
                             }
-                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="ms-auto">
-                                @Html.AntiForgeryToken()
-                                <button class="btn btn-outline-danger btn-sm" type="submit">Удалить</button>
-                            </form>
+                            <a class="btn btn-outline-danger btn-sm ms-auto" asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
                         </div>
                     </div>
                 </div>
